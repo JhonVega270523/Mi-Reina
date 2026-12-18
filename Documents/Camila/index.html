@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff8f4">
+  <meta name="description" content="Una pequeña sorpresa hecha con mucho amor para María Camila.">
+  <title>Para María Camila, con amor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#inicio" aria-label="Volver al inicio">
+        <span class="wordmark-heart" aria-hidden="true">♥</span>
+        <span>J <span class="ampersand">&</span> C</span>
+      </a>
+      <a class="top-link" href="#preguntas">Una pequeña sorpresa <span aria-hidden="true">↘</span></a>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Para alguien muy especial</p>
+          <h1 id="hero-title">María Camila,<br>mi <em>casualidad</em><br>favorita.</h1>
+          <p class="hero-intro">Hay personas que llegan sin avisar y, de repente, hacen que todo se sienta un poquito más bonito. Tú eres esa persona para mí.</p>
+          <a class="primary-link" href="#nuestra-historia">Lee algo que quería decirte <span aria-hidden="true">↓</span></a>
+          <div class="hero-note">
+            <span class="note-heart" aria-hidden="true">♥</span>
+            <p>Hecho con cariño,<br><strong>solo para ti.</strong></p>
+          </div>
+        </div>
+
+        <div class="photo-wrap">
+          <div class="photo-halo" aria-hidden="true"></div>
+          <figure class="couple-photo">
+            <img src="J%26C.png" alt="Jhon y María Camila juntos, sonriendo para una foto">
+            <figcaption class="photo-caption"><span aria-hidden="true">♥</span> Un recuerdo de nosotros</figcaption>
+          </figure>
+          <span class="floating-heart floating-heart-one" aria-hidden="true">♥</span>
+          <span class="floating-heart floating-heart-two" aria-hidden="true">♥</span>
+          <span class="photo-sticker">mi lugar<br>favorito <span aria-hidden="true">♡</span></span>
+        </div>
+        <span class="hero-sparkle sparkle-one" aria-hidden="true">✳</span>
+        <span class="hero-sparkle sparkle-two" aria-hidden="true">✦</span>
+      </section>
+
+      <section class="story-section" id="nuestra-historia" aria-labelledby="story-title">
+        <div class="section-kicker"><span>01</span><span class="kicker-line"></span><span>Nuestra historia</span></div>
+        <div class="story-grid">
+          <h2 id="story-title">Todo empezó<br><em>de la nada.</em></h2>
+          <div class="story-copy">
+            <p class="story-date"><span aria-hidden="true">✳</span> 1 de noviembre de 2026</p>
+            <p>Y sin darme cuenta, ese día comenzó algo que hoy significa muchísimo para mí. Me encantas por quien eres, por tu forma de ser y por todo lo bonito que despiertas en mí.</p>
+            <p>No quiero estar contigo por una idea perfecta: quiero estar contigo <strong>por ti</strong>. Te quiero mucho y me haces muy feliz.</p>
+            <p class="signature">Con todo mi cariño, <span>Jhon</span> <span aria-hidden="true">♥</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="quiz-section" id="preguntas" aria-labelledby="quiz-title">
+        <div class="quiz-heading">
+          <div class="section-kicker"><span>02</span><span class="kicker-line"></span><span>Un mini juego</span></div>
+          <h2 id="quiz-title">¿Cuánto sabes<br>de <em>nosotros?</em></h2>
+          <p>Tres preguntitas sobre este comienzo tan bonito. Sin presión: lo importante es que las respondamos juntos.</p>
+        </div>
+
+        <div class="quiz-card" aria-live="polite">
+          <div class="quiz-progress">
+            <span id="question-count">PREGUNTA 1 DE 3</span>
+            <div class="progress-track" role="progressbar" aria-label="Progreso del juego" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1">
+              <span id="progress-fill"></span>
+            </div>
+          </div>
+          <form id="quiz-form">
+            <label class="question-text" id="question-label" for="answer-input"></label>
+            <p class="question-hint" id="question-hint"></p>
+            <div class="answer-row">
+              <input id="answer-input" name="answer" type="text" autocomplete="off" placeholder="Escribe tu respuesta..." required>
+              <button class="answer-button" type="submit" aria-label="Comprobar respuesta">↗</button>
+            </div>
+            <p class="answer-feedback" id="answer-feedback" role="status"></p>
+          </form>
+          <div class="quiz-complete" id="quiz-complete" hidden>
+            <span class="complete-heart" aria-hidden="true">♥</span>
+            <h3>Lo más bonito es lo que estamos viviendo.</h3>
+            <p>Gracias por ser tú, María Camila. Me encanta compartir este pedacito de historia contigo.</p>
+            <button class="restart-button" id="restart-quiz" type="button">Volver a jugar <span aria-hidden="true">↻</span></button>
+          </div>
+          <span class="card-doodle" aria-hidden="true">♡</span>
+        </div>
+      </section>
+
+      <section class="closing-note" aria-label="Mensaje final">
+        <span aria-hidden="true">✳</span>
+        <p>Qué bonito que la vida nos haya encontrado.</p>
+        <span aria-hidden="true">✳</span>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>J <span class="ampersand">&</span> C</span>
+      <span>Hecho con amor, para María Camila <span aria-hidden="true">♥</span></span>
+    </footer>
+  </div>
+</body>
+</html>
