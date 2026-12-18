@@ -37,6 +37,17 @@ const quizComplete = document.querySelector("#quiz-complete");
 const restartButton = document.querySelector("#restart-quiz");
 let currentQuestion = 0;
 
+function updateMeetingStats() {
+  const meetingDay = Date.UTC(2026, 10, 1);
+  const now = new Date();
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const daysTogether = Math.max(0, Math.floor((today - meetingDay) / 86_400_000));
+
+  document.querySelector("#days-since-meeting").textContent = String(daysTogether);
+  document.querySelector("#weeks-since-meeting").textContent = String(Math.floor(daysTogether / 7));
+  document.querySelector("#extra-days").textContent = String(daysTogether % 7);
+}
+
 function renderQuestion() {
   const question = questions[currentQuestion];
   questionLabel.textContent = question.question;
@@ -90,4 +101,11 @@ restartButton.addEventListener("click", () => {
   renderQuestion();
 });
 
+window.addEventListener("pageshow", () => {
+  if (!window.location.hash) {
+    window.scrollTo(0, 0);
+  }
+});
+
+updateMeetingStats();
 renderQuestion();
