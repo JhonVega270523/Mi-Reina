@@ -1,17 +1,14 @@
 const questions = [
   {
     question: "¿Cuál es mi nombre completo?",
-    hint: "Pista: son cuatro nombres.",
     answers: ["jhon faber loaiza vega"]
   },
   {
     question: "¿Cuál es mi signo zodiacal?",
-    hint: "Pista: es un signo de tierra.",
     answers: ["virgo"]
   },
   {
     question: "¿Qué día nos conocimos?",
-    hint: "Pista: fue en noviembre de 2026.",
     answers: [
       "01/11/26",
       "1/11/26",
@@ -27,7 +24,6 @@ const questions = [
 
 const quizForm = document.querySelector("#quiz-form");
 const questionLabel = document.querySelector("#question-label");
-const questionHint = document.querySelector("#question-hint");
 const answerInput = document.querySelector("#answer-input");
 const answerFeedback = document.querySelector("#answer-feedback");
 const questionCount = document.querySelector("#question-count");
@@ -48,15 +44,16 @@ function updateMeetingStats() {
   document.querySelector("#extra-days").textContent = String(daysTogether % 7);
 }
 
-function renderQuestion() {
+function renderQuestion(focusInput = false) {
   const question = questions[currentQuestion];
   questionLabel.textContent = question.question;
-  questionHint.textContent = question.hint;
   questionCount.textContent = `PREGUNTA ${currentQuestion + 1} DE ${questions.length}`;
   progressFill.style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
   progressBar.setAttribute("aria-valuenow", String(currentQuestion + 1));
   answerInput.value = "";
-  answerInput.focus();
+  if (focusInput) {
+    answerInput.focus();
+  }
 }
 
 quizForm.addEventListener("submit", (event) => {
@@ -88,7 +85,7 @@ quizForm.addEventListener("submit", (event) => {
   window.setTimeout(() => {
     answerFeedback.textContent = "";
     answerFeedback.classList.remove("is-correct");
-    renderQuestion();
+    renderQuestion(true);
   }, 650);
 });
 
@@ -98,12 +95,12 @@ restartButton.addEventListener("click", () => {
   quizForm.hidden = false;
   answerFeedback.textContent = "";
   answerFeedback.classList.remove("is-correct");
-  renderQuestion();
+  renderQuestion(true);
 });
 
 window.addEventListener("pageshow", () => {
   if (!window.location.hash) {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 });
 
